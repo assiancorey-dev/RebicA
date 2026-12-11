@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OUT OF ME — aleebee00 | Official Single &amp; Stream</title>
+  <meta name="description" content="Listen to 'OUT OF ME' by aleebee00. Watch the official YouTube lyrics video, stream the full video, explore the story behind the music, and read the lyrics." />
+
+  <!-- Google Fonts: Syne (Display), Inter (Body/UI), JetBrains Mono (Timestamps) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070709',
+            charcoal: '#111116',
+            crimson: '#e11d48',
+            violetGlow: '#8b5cf6',
+          },
+          animation: {
+            'spin-slow': 'spin 12s linear infinite',
+            'pulse-glow': 'pulseGlow 5s ease-in-out infinite',
+          },
+          keyframes: {
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.35', transform: 'scale(1)' },
+              '50%': { opacity: '0.6', transform: 'scale(1.06)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Atmospheric Details & Vinyl Disc Effects */
+    body {
+      background-color: #070709;
+      color: #f4f4f6;
+      overflow-x: hidden;
+    }
+
+    /* Subtle noise grain overlay for moody analog texture */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Glassmorphism surface */
+    .glass-panel {
+      background: rgba(17, 17, 22, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Vinyl Grooves */
+    .vinyl-disc {
+      background:
+        radial-gradient(circle at center, #09090d 0%, #09090d 24%, transparent 24.5%),
+        repeating-radial-gradient(
+          circle at center,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        conic-gradient(
+          from 45deg,
+          #121218 0deg,
+          #23232f 45deg,
+          #0d0d12 90deg,
+          #1f1f2a 180deg,
+          #0c0c10 270deg,
+          #121218 360deg
+        );
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .vinyl-spinning {
+      animation: spin 10s linear infinite;
+    }
+
+    /* Ad Placeholder Styling (Blends cleanly & collapses if filled) */
+    .ad-slot-frame {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(17, 17, 22, 0.55);
+      transition: border-color 0.25s ease;
+    }
+    .ad-slot-frame:hover {
+      border-color: rgba(139, 92, 246, 0.35);
+    }
+
+    /* Lyric Line Interactive Focus */
+    .lyric-line {
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .lyric-line:hover {
+      color: #ffffff;
+      transform: translateX(4px);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-crimson selection:text-white pb-20">
+  <!-- Subtle Analog Film Grain -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Ambient Background Radial Glows -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10" aria-hidden="true">
+    <div id="ambientGlowPrimary" class="absolute -top-32 left-1/4 w-[28rem] h-[28rem] md:w-[40rem] md:h-[40rem] rounded-full bg-crimson/15 blur-[130px] animate-pulse-glow"></div>
+    <div id="ambientGlowSecondary" class="absolute top-1/3 -right-24 w-[24rem] h-[24rem] md:w-[36rem] md:h-[36rem] rounded-full bg-violetGlow/15 blur-[140px]"></div>
+  </div>
+
+  <!-- Top Minimal Navigation -->
+  <header class="sticky top-0 z-40 border-b border-white/[0.06] bg-obsidian/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-crimson shadow-[0_0_12px_#e11d48] group-hover:scale-125 transition-transform"></span>
+        <span class="font-display font-extrabold tracking-wider text-sm sm:text-base uppercase text-white">
+          aleebee00
+        </span>
+      </a>
+
+      <nav class="flex items-center gap-5 sm:gap-8 text-xs sm:text-sm font-medium text-zinc-400">
+        <a href="#player" class="hover:text-white transition-colors">Stream</a>
+        <a href="#story" class="hover:text-white transition-colors">Story</a>
+        <a href="#video" class="hover:text-white transition-colors">Video</a>
+        <a href="#lyrics" class="hover:text-white transition-colors">Lyrics</a>
+        <!-- Direct Local MP3 Download Action in Nav -->
+        <a
+          href="out_of_me.mp3"
+          download="OUT OF ME - aleebee00.mp3"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-crimson text-white border border-white/10 hover:border-crimson transition-all text-xs font-semibold"
+        >
+          <span>Download</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Page Container -->
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+    <!-- =================================================================== -->
+    <!-- 1. HERO SECTION & OFFICIAL YOUTUBE LYRICS VIDEO PLAYER              -->
+    <!-- =================================================================== -->
+    <section id="player" class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden">
+      <!-- Subtle top accent line -->
+      <div class="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-crimson/60 to-transparent"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Cover Art & Animated Vinyl Record -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-60 h-60 sm:w-72 sm:h-72 flex items-center justify-center group">
+            <!-- Reactive Backlight Glow -->
+            <div
+              id="coverReactiveGlow"
+              class="absolute inset-2 rounded-2xl bg-gradient-to-tr from-crimson/30 via-violetGlow/25 to-transparent blur-2xl opacity-60 transition-opacity duration-500"
+            ></div>
+
+            <!-- Sliding Spinning Vinyl Record behind sleeve on desktop -->
+            <div
+              id="vinylRecord"
+              class="vinyl-disc vinyl-spinning translate-x-4 hidden sm:flex items-center justify-center w-60 h-60 rounded-full absolute -right-10 transition-transform duration-700 ease-out"
+              aria-hidden="true"
+            >
+              <!-- Center Vinyl Label -->
+              <div class="w-20 h-20 rounded-full bg-gradient-to-br from-crimson to-violetGlow p-[2px] flex items-center justify-center">
+                <div class="w-full h-full rounded-full bg-obsidian flex flex-col items-center justify-center text-center">
+                  <span class="text-[8px] font-mono tracking-widest text-zinc-400 uppercase">SIDE A</span>
+                  <span class="text-[9px] font-display font-bold text-white leading-tight mt-0.5">OUT OF ME</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-900 border border-white/20 mt-1"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Album Cover Sleeve Placeholder -->
+            <div class="relative z-10 w-56 h-56 sm:w-64 sm:h-64 rounded-2xl overflow-hidden border border-white/15 bg-gradient-to-br from-zinc-900 via-[#15121e] to-obsidian shadow-[0_25px_50px_-12px_rgba(0,0,0,0.9)] flex flex-col justify-between p-5">
+              <!-- Replace the decorative cover art below with an <img> tag when your artwork is ready -->
+              <!-- Example: <img src="cover-art.jpg" alt="OUT OF ME Cover Art" class="absolute inset-0 w-full h-full object-cover" /> -->
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(225,29,72,0.28),transparent_55%),radial-gradient(circle_at_80%_85%,rgba(139,92,246,0.28),transparent_55%)]"></div>
+
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-zinc-400">SINGLE // 01</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-white/5 border border-white/10 text-zinc-300">ALT</span>
+              </div>
+
+              <!-- Minimal Abstract Centerpiece Graphic -->
+              <div class="relative z-10 my-auto flex flex-col items-center text-center">
+                <div class="w-16 h-16 rounded-full border border-white/15 flex items-center justify-center mb-3 bg-black/30 backdrop-blur-sm">
+                  <div id="coverPulseRing" class="w-8 h-8 rounded-full bg-gradient-to-tr from-crimson to-violetGlow opacity-80"></div>
+                </div>
+                <p class="font-display font-extrabold text-xl tracking-tight text-white uppercase">OUT OF ME</p>
+                <p class="font-mono text-[11px] text-zinc-400 tracking-widest mt-1">aleebee00</p>
+              </div>
+
+              <div class="relative z-10 flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                <span>STEREO</span>
+                <span>24-BIT / 48KHZ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track Info, Clean YouTube Lyrics Video Player & Download CTA -->
+        <div class="lg:col-span-7 flex flex-col justify-center text-center lg:text-left">
+          <div class="inline-flex items-center justify-center lg:justify-start gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono uppercase tracking-widest bg-crimson/15 text-crimson border border-crimson/30">
+              Official Release
+            </span>
+            <span class="text-xs font-mono text-zinc-400">Alternative / Moody</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white uppercase leading-[1.05]">
+            OUT OF ME
+          </h1>
+
+          <p class="mt-2 text-lg sm:text-xl font-medium text-zinc-300">
+            by <span class="text-white font-semibold border-b border-violetGlow/60 pb-0.5">aleebee00</span>
+          </p>
+
+          <!-- Clean YouTube Lyrics Video Iframe Player -->
+          <div class="mt-6 p-3 sm:p-4 rounded-2xl bg-black/50 border border-white/[0.08] shadow-inner">
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-300 mb-2.5 px-1">
+              <span class="flex items-center gap-2 font-medium">
+                <span class="w-2 h-2 rounded-full bg-crimson animate-pulse"></span>
+                <span>Official YouTube Lyrics Video</span>
+              </span>
+              <span class="text-[11px] text-zinc-500">YT // LYRICS</span>
+            </div>
+            <div class="relative w-full aspect-video max-h-64 rounded-xl overflow-hidden border border-white/10 bg-black shadow-lg">
+              <iframe
+                class="absolute inset-0 w-full h-full"
+                src="https://www.youtube.com/embed/cZj0vaP5j1E?rel=0&modestbranding=1"
+                title="Official YouTube Lyrics Video — OUT OF ME by aleebee00"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- Primary CTA Row (Direct Local MP3 Download + Scroll to Video/Lyrics) -->
+          <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5">
+            <a
+              id="downloadFullTrackBtn"
+              href="out_of_me.mp3"
+              download="OUT OF ME - aleebee00.mp3"
+              class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-crimson to-violetGlow hover:brightness-110 shadow-[0_10px_30px_-8px_rgba(225,29,72,0.6)] transition-all"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              <span>Download Full Track</span>
+            </a>
+
+            <a
+              href="#video"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-medium text-sm text-zinc-200 bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition-all"
+            >
+              <span>Watch Official Video</span>
+            </a>
+
+            <a
+              href="#lyrics"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-medium text-sm text-zinc-300 bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 transition-all"
+            >
+              <span>Lyrics</span>
+              <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. MAIN TWO-COLUMN CONTENT + DESKTOP STICKY SIDEBAR                 -->
+    <!-- =================================================================== -->
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <!-- Left / Main Column (12 cols on mobile, 8 cols on desktop >=768px) -->
+      <div class="md:col-span-8 space-y-10 min-w-0">
+        <!-- ABOUT THE SONG / STORY SECTION -->
+        <section id="story" class="glass-panel rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-8 h-[2px] bg-crimson"></span>
+            <h2 class="font-display font-bold text-xl sm:text-2xl tracking-tight text-white uppercase">
+              Behind "OUT OF ME"
+            </h2>
+          </div>
+
+          <div class="space-y-4 text-zinc-300 text-sm sm:text-base leading-relaxed">
+            <p>
+              <strong class="text-white font-semibold">"OUT OF ME"</strong> captures the raw tension of shedding old weight and confronting the echoes left behind when everything goes quiet. Built around moody textures, atmospheric percussion, and unfiltered emotion, the track leans into vulnerability without holding back.
+            </p>
+            <p>
+              Created by <span class="text-white font-medium">aleebee00</span> as an intimate late-night session piece, every layer in the production mirrors the push and pull between holding on and finally letting go. Turn the volume up, close the door, and let the soundspace take over.
+            </p>
+
+            <!-- Track Metadata Pills -->
+            <div class="pt-2 flex flex-wrap gap-2 text-xs font-mono text-zinc-400">
+              <span class="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.06]">Artist: aleebee00</span>
+              <span class="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.06]">Genre: Alternative</span>
+              <span class="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.06]">Stream: Official Lyrics &amp; Video</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. BANNER 320x50 (IN-CONTENT — MOBILE & DESKTOP)                  -->
+        <!-- ================================================================= -->
+        <iframe title="Sponsored Banner 320x50" width="320" height="50" scrolling="no" frameborder="0" style="border:0; overflow:hidden; width:320px; height:50px; max-width:100%;" srcdoc='<!DOCTYPE html><html><head><style>body{margin:0;padding:0;background:transparent;display:flex;align-items:center;justify-content:center;}</style></head><body><script>atOptions = {"key" : "78520d532c57e3cceac4c515b3d879a0","format" : "iframe","height" : 50,"width" : 320,"params" : {}};</script><script data-cfasync="false" src="https://bicea.org/22/78520d532c57e3cceac4c515b3d879a0"></script></body></html>'></iframe>
+
+        <!-- ================================================================= -->
+        <!-- 4. MAIN YOUTUBE VIDEO EMBED SECTION (16:9 RESPONSIVE)             -->
+        <!-- ================================================================= -->
+        <section id="video" class="glass-panel rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-[2px] bg-crimson"></span>
+              <h2 class="font-display font-bold text-xl sm:text-2xl tracking-tight text-white uppercase">
+                Official Video
+              </h2>
+            </div>
+            <span class="text-xs font-mono text-zinc-400">HD Visualizer &bull; YouTube</span>
+          </div>
+
+          <!-- Responsive 16:9 Aspect Ratio Container -->
+          <div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black shadow-2xl">
+            <iframe
+              class="absolute inset-0 w-full h-full"
+              width="560"
+              height="315"
+              src="https://www.youtube.com/embed/b7U24rlteiM?rel=0"
+              title="YouTube video player"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 5. LYRICS SECTION                                                 -->
+        <!-- ================================================================= -->
+        <section id="lyrics" class="glass-panel rounded-3xl p-6 sm:p-10 relative">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.07]">
+            <div>
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-[2px] bg-violetGlow"></span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-white uppercase">
+                  Lyrics
+                </h2>
+              </div>
+              <p class="text-xs font-mono text-zinc-400 mt-1.5">
+                "OUT OF ME" &mdash; Written &amp; Performed by aleebee00
+              </p>
+            </div>
+
+            <!-- Copy Lyrics Utility Button -->
+            <button
+              id="copyLyricsBtn"
+              type="button"
+              class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono text-zinc-300 bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 transition-colors cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5 text-violetGlow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copyLyricsText">Copy Lyrics</span>
+            </button>
+          </div>
+
+          <!-- Formatted Lyrics Container -->
+          <div id="lyricsContent" class="mt-8 space-y-8 text-base sm:text-lg leading-relaxed text-zinc-300 font-normal">
+            <!-- Verse 1 -->
+            <div class="space-y-2">
+              <span class="inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-crimson/90 mb-1">[Verse 1]</span>
+              <p class="lyric-line">I’ve been running from the shadows in my head all night,</p>
+              <p class="lyric-line">Thought you’d hold me when I’m breaking but you left on sight.</p>
+              <p class="lyric-line">Every promise that you made turned to dust and lies,</p>
+              <p class="lyric-line">Now I'm drowning in the quiet where your ghost still cries.</p>
+              <p class="lyric-line">Told myself I'd never fall again—guess I lied,</p>
+              <p class="lyric-line">Now I’m staring at the ceiling with a poisoned mind.</p>
+              <p class="lyric-line">And I hate that I still feel you in the air I breathe,</p>
+              <p class="lyric-line">You took the best of me, now there's nothing left of me.</p>
+              <p class="lyric-line">I tried to fix your heart but you took the key,</p>
+              <p class="lyric-line">Now I’m stuck inside a memory I can't unsee.</p>
+            </div>
+
+            <!-- Chorus -->
+            <div class="space-y-2 pl-4 border-l-2 border-crimson/60">
+              <span class="inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-crimson mb-1">[Chorus]</span>
+              <p class="lyric-line text-white font-medium">I’m falling out of me…</p>
+              <p class="lyric-line text-white font-medium">Losing pieces every time you breathe.</p>
+              <p class="lyric-line text-white font-medium">You said you'd stay, but you left so easily—</p>
+              <p class="lyric-line text-white font-medium">Now I'm breaking in the places you can’t see.</p>
+              <p class="lyric-line text-white font-medium">And I don’t wanna feel this hurt no more,</p>
+              <p class="lyric-line text-white font-medium">Your love was a battle I was fighting for.</p>
+              <p class="lyric-line text-white font-medium">But every time I reach, you close the door…</p>
+              <p class="lyric-line text-white font-medium">Guess I’m falling out of me, forever torn.</p>
+            </div>
+
+            <!-- Verse 2 -->
+            <div class="space-y-2">
+              <span class="inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-crimson/90 mb-1">[Verse 2]</span>
+              <p class="lyric-line">I keep writing all these lines just to numb that pain,</p>
+              <p class="lyric-line">Every memory of you hits me like cold rain.</p>
+              <p class="lyric-line">Told me I was never enough, that I should change—</p>
+              <p class="lyric-line">But you’re the one who walked away, so who's to blame?</p>
+              <p class="lyric-line">Heart’s heavy but I still keep holding on,</p>
+              <p class="lyric-line">To a version of you that’s already gone.</p>
+              <p class="lyric-line">These scars on my soul where your name belongs,</p>
+              <p class="lyric-line">Feel like a sad song stuck on repeat too long.</p>
+            </div>
+
+            <!-- Bridge -->
+            <div class="space-y-2">
+              <span class="inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-violetGlow/90 mb-1">[Bridge]</span>
+              <p class="lyric-line">You left holes in me I can’t repair,</p>
+              <p class="lyric-line">I’m lost in love, you’re never there.</p>
+              <p class="lyric-line">If moving on means disappearing…</p>
+              <p class="lyric-line">Then maybe fading’s all I’m good at lately.</p>
+            </div>
+
+            <!-- Outro / Final Chorus -->
+            <div class="space-y-2 pl-4 border-l-2 border-violetGlow/60">
+              <span class="inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-violetGlow mb-1">[Outro]</span>
+              <p class="lyric-line text-zinc-200">I’m falling out of me…</p>
+              <p class="lyric-line text-zinc-200">Losing pieces every time you breathe.</p>
+              <p class="lyric-line text-zinc-200">You said you'd stay, but you left so easily—</p>
+              <p class="lyric-line text-zinc-200">Now I'm breaking in the places you can’t see.</p>
+              <p class="lyric-line text-zinc-200">And I don’t wanna feel this hurt no more,</p>
+              <p class="lyric-line text-zinc-200">Your love was a battle I was fighting for.</p>
+              <p class="lyric-line text-zinc-200">But every time I reach, you close the door…</p>
+              <p class="lyric-line text-zinc-400 italic">Guess I’m falling out of me, forever torn.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- DESKTOP STICKY SIDEBAR (4 cols on desktop >=768px, hidden on mobile)-->
+      <!-- =================================================================== -->
+      <aside class="hidden md:block md:col-span-4 sticky top-24 space-y-6 min-w-0">
+        <!-- Quick Download Card -->
+        <div class="glass-panel rounded-3xl p-6">
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-2">
+            Offline Audio Copy
+          </h3>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+            Save the high-quality MP3 of "OUT OF ME" by aleebee00 directly to your device.
+          </p>
+          <a
+            href="out_of_me.mp3"
+            download="OUT OF ME - aleebee00.mp3"
+            class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider text-white bg-white/[0.06] hover:bg-crimson border border-white/10 hover:border-crimson transition-all"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span>Download Full Track</span>
+          </a>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- ADSTERRA NATIVE BANNER (DESKTOP ONLY — hidden md:block)           -->
+        <!-- ================================================================= -->
+        <div class="glass-panel rounded-3xl p-5 flex flex-col items-center justify-center overflow-hidden">
+          <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-3">Recommended</span>
+          <div id="adsterra-native-desktop-wrapper" class="w-full min-h-[250px] rounded-xl overflow-hidden flex items-center justify-center">
+            <!-- Initialized dynamically only on desktop viewports (>= 768px) -->
+            <div id="container-2c217156ae9a6f36d7b7dbcdc6443ee9" class="w-full"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-16 pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <p>&copy; <span id="currentYear"></span> <span class="text-zinc-300 font-medium">aleebee00</span>. All rights reserved.</p>
+      <p class="font-mono text-[11px]">"OUT OF ME" &mdash; Official Single Page</p>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 6. STICKY BOTTOM BANNER 320x50 (MOBILE & DESKTOP)                     -->
+  <!-- ===================================================================== -->
+  <div
+    id="mobileStickyBanner"
+    class="fixed bottom-0 inset-x-0 z-40 block bg-obsidian/95 backdrop-blur-md border-t border-white/10 px-2 py-1.5 shadow-[0_-10px_30px_rgba(0,0,0,0.85)]"
+  >
+    <div class="max-w-full flex items-center justify-center">
+      <div
+        id="adsterra-mobile-320x50"
+        class="ad-slot-frame w-[320px] h-[50px] max-w-[calc(100vw-44px)] rounded-lg flex items-center justify-center overflow-hidden"
+      >
+        <!-- Isolated container for 320x50 Adsterra Banner (Mobile & Desktop) -->
+      </div>
+
+      <!-- Discrete Dismiss Button for UX -->
+      <button
+        id="closeMobileBannerBtn"
+        type="button"
+        aria-label="Close bottom banner"
+        class="ml-1.5 p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Responsive Adsterra Loader, Copy Lyrics & Bottom Banner Controls -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Footer Year
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // Responsive Adsterra Initialization (Mobile: 320x50 + 468x60 | Desktop: 320x50 + 468x60 + Native Sidebar)
+      let bottomBannerLoaded = false;
+      let desktopNativeLoaded = false;
+
+      function initResponsiveAdsterraSlots() {
+        const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+
+        // Mobile & Desktop: 320x50 Banner
+        if (!bottomBannerLoaded) {
+          const bottomSlot = document.getElementById('adsterra-mobile-320x50');
+          if (bottomSlot) {
+            const adIframe = document.createElement('iframe');
+            adIframe.title = 'Sponsored Banner 320x50';
+            adIframe.width = '320';
+            adIframe.height = '50';
+            adIframe.frameBorder = '0';
+            adIframe.scrolling = 'no';
+            adIframe.style.cssText = 'border:0; overflow:hidden; width:320px; height:50px; max-width:100%;';
+            adIframe.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden;display:flex;align-items:center;justify-content:center;}</style></head><body><script>atOptions={"key":"78520d532c57e3cceac4c515b3d879a0","format":"iframe","height":50,"width":320,"params":{}};<\/script><script data-cfasync="false" src="https://bicea.org/22/78520d532c57e3cceac4c515b3d879a0"><\/script></body></html>';
+            bottomSlot.appendChild(adIframe);
+            bottomBannerLoaded = true;
+          }
+        }
+
+        // Desktop Only: Native Banner (>= 768px)
+        if (isDesktop && !desktopNativeLoaded) {
+          const desktopWrapper = document.getElementById('adsterra-native-desktop-wrapper');
+          if (desktopWrapper) {
+            const nativeScript = document.createElement('script');
+            nativeScript.async = true;
+            nativeScript.setAttribute('fetchpriority', 'high');
+            nativeScript.setAttribute('data-cfasync', 'false');
+            nativeScript.src = 'https://bicea.org/21/2c217156ae9a6f36d7b7dbcdc6443ee9';
+            desktopWrapper.prepend(nativeScript);
+            desktopNativeLoaded = true;
+          }
+        }
+      }
+
+      initResponsiveAdsterraSlots();
+      window.addEventListener('resize', initResponsiveAdsterraSlots);
+
+      // Copy Lyrics Button (iframe-safe execCommand fallback)
+      const copyLyricsBtn = document.getElementById('copyLyricsBtn');
+      const copyLyricsText = document.getElementById('copyLyricsText');
+      const lyricsContent = document.getElementById('lyricsContent');
+
+      copyLyricsBtn.addEventListener('click', () => {
+        const textToCopy = `"OUT OF ME" — aleebee00\n\n` + lyricsContent.innerText.trim();
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = textToCopy;
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.opacity = '0';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        try {
+          document.execCommand('copy');
+          copyLyricsText.textContent = 'Copied!';
+          setTimeout(() => {
+            copyLyricsText.textContent = 'Copy Lyrics';
+          }, 2000);
+        } catch (err) {
+          copyLyricsText.textContent = 'Select & Copy';
+        }
+        document.body.removeChild(tempTextarea);
+      });
+
+      // Sticky Bottom Banner Dismiss
+      const closeMobileBannerBtn = document.getElementById('closeMobileBannerBtn');
+      const mobileStickyBanner = document.getElementById('mobileStickyBanner');
+      if (closeMobileBannerBtn && mobileStickyBanner) {
+        closeMobileBannerBtn.addEventListener('click', () => {
+          mobileStickyBanner.style.display = 'none';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+```[cite: 1, 2, 3]
+
+لو حابب تعدّل تقسيم المقاطع أو تضيف أي ملاحظات إضافية على الصفحة، قولي.
